@@ -18,7 +18,7 @@ class SaveClinicalCaseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'slug' => ['required', 'alpha_dash', 'max:120', Rule::unique('clinical_cases', 'slug')->ignore($this->route('clinicalCase'))],
+            'slug' => ['required', 'alpha_dash', 'max:120', Rule::unique('clinical_cases', 'slug')->ignore($this->route('clinical_case'))],
             'title' => ['required', 'string', 'max:200'],
             'category' => ['required', 'string', 'max:120'],
             'label' => ['nullable', 'string', 'max:120'],

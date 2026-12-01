@@ -20,7 +20,7 @@ class SaveGallerySlideRequest extends FormRequest
             'title' => ['required', 'string', 'max:120'],
             'aria_label' => ['required', 'string', 'max:160'],
             'dot_label' => ['required', 'string', 'max:160'],
-            'image_file' => [$this->route('gallerySlide') ? 'nullable' : 'required','image', 'max:8192'],
+            'image_file' => [$this->route('gallery_slide') ? 'nullable' : 'required','image', 'max:8192'],
             'image_alt' => ['required', 'string', 'max:255'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:999'],
             'is_active' => ['boolean'],
