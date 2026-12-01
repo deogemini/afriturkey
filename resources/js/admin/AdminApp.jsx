@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 import AppointmentsPage from './pages/AppointmentsPage';
 import SettingsPage from './pages/SettingsPage';
+import MagazineContentPage from './pages/MagazineContentPage';
 import ResourcePage from './components/ResourcePage';
 import { casesConfig, galleryConfig, hoursConfig, publicationsConfig, servicesConfig, teamConfig } from './resources';
 
@@ -18,6 +19,7 @@ const nav = [
     ['/admin/gallery', 'Hero gallery'],
     ['/admin/hours', 'Opening hours'],
     ['/admin/publications', 'Publications'],
+    ['/admin/magazine-content', 'Magazine contents'],
     ['/admin/settings', 'Site settings'],
 ];
 
@@ -94,6 +96,7 @@ export default function AdminApp() {
                         <Route path="gallery" element={<ResourcePage key="gallery" config={galleryConfig} />} />
                         <Route path="hours" element={<ResourcePage key="hours" config={hoursConfig} />} />
                         <Route path="publications" element={<ResourcePage key="publications" config={publicationsConfig} />} />
+                        <Route path="magazine-content" element={<MagazineContentPage />} />
                         <Route path="settings" element={<SettingsPage />} />
                         <Route path="*" element={<Navigate to="/admin" replace />} />
                     </Route>

@@ -77,4 +77,6 @@ function App() {
     );
 }
 
-createRoot(document.getElementById('app')).render(<App />);
+const container = document.getElementById('app');
+container.__reactRoot ??= createRoot(container);
+container.__reactRoot.render(<App />);

@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\ClinicalCaseController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GallerySlideController;
 use App\Http\Controllers\Admin\OpeningHourController;
+use App\Http\Controllers\Admin\PublicationArticleController;
+use App\Http\Controllers\Admin\PublicationChapterController;
 use App\Http\Controllers\Admin\PublicationController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SiteSettingController;
@@ -31,6 +33,8 @@ Route::prefix('admin-api')->name('admin.')->group(function (): void {
         Route::apiResource('opening-hours', OpeningHourController::class)->except(['show']);
         Route::apiResource('gallery-slides', GallerySlideController::class)->except(['show']);
         Route::apiResource('publications', PublicationController::class)->only(['index', 'update']);
+        Route::apiResource('publications.chapters', PublicationChapterController::class)->except(['show'])->scoped();
+        Route::apiResource('publications.articles', PublicationArticleController::class)->except(['show'])->scoped();
 
         Route::get('settings', [SiteSettingController::class, 'index'])->name('settings.index');
         Route::put('settings', [SiteSettingController::class, 'update'])->name('settings.update');

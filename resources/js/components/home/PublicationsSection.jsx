@@ -115,8 +115,8 @@ export default function PublicationsSection() {
                             across specialties.
                         </h3>
                         <p className="magv18-pane-lede">
-                            Explore the six studies featured in this issue. Three address root-canal obturation and three examine orthodontic attachment bonding and
-                            enamel pretreatment.
+                            Explore the {research.length} studies featured in this issue, from root-canal obturation to orthodontic attachment bonding and enamel
+                            pretreatment.
                         </p>
                         <div className="magv18-article-list">
                             {research.map((article) => (

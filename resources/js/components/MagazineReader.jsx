@@ -37,7 +37,8 @@ export default function MagazineReader({ publication, request, onClose }) {
     const chapterTitle = useCallback(
         (n) => {
             let title = 'Cover';
-            for (const chapter of publication.chapters) {
+            const byPage = [...publication.chapters].sort((a, b) => a.page - b.page);
+            for (const chapter of byPage) {
                 if (n >= chapter.page) {
                     title = chapter.title;
                 } else {

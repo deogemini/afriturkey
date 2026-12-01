@@ -54,7 +54,12 @@ export default function Footer() {
                         </a>
                         .
                     </span>
-                    <span>Specialist-led dentistry · Mwanga Tower, Dar es Salaam</span>
+                    <span>
+                        Specialist-led dentistry · Mwanga Tower, Dar es Salaam ·{' '}
+                        <a className="footer-privacy-link" href="/admin/login" rel="nofollow">
+                            Staff login
+                        </a>
+                    </span>
                 </div>
             </div>
         </footer>
