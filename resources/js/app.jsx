@@ -10,6 +10,7 @@ import CasePage from './pages/CasePage';
 import NotFoundPage from './pages/NotFoundPage';
 import { initAnteriorLightbox, initBilateralLightbox, initChapterLightbox, initEndodonticLightbox } from './lib/caseLightboxes';
 
+const AdminApp = lazy(() => import('./admin/AdminApp'));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 const CaseAllOn4 = lazy(() => import('./generated/CaseAllOn4'));
 const CaseAllOn5 = lazy(() => import('./generated/CaseAllOn5'));
@@ -37,25 +38,41 @@ function PageFallback() {
     return <div style={{ minHeight: '70vh' }} aria-busy="true" />;
 }
 
+function PublicSite() {
+    return (
+        <SiteDataProvider>
+            <MagazineProvider>
+                <Suspense fallback={<PageFallback />}>
+                    <Routes>
+                        <Route element={<Layout />}>
+                            <Route index element={<HomePage />} />
+                            <Route path="services/:slug" element={<ServiceDetailPage />} />
+                            {pages.map(([path, component, title, init]) => (
+                                <Route key={path} path={path} element={<CasePage component={component} title={title} initLightbox={init} />} />
+                            ))}
+                            <Route path="*" element={<NotFoundPage />} />
+                        </Route>
+                    </Routes>
+                </Suspense>
+            </MagazineProvider>
+        </SiteDataProvider>
+    );
+}
+
 function App() {
     return (
         <BrowserRouter>
-            <SiteDataProvider>
-                <MagazineProvider>
-                    <Suspense fallback={<PageFallback />}>
-                        <Routes>
-                            <Route element={<Layout />}>
-                                <Route index element={<HomePage />} />
-                                <Route path="services/:slug" element={<ServiceDetailPage />} />
-                                {pages.map(([path, component, title, init]) => (
-                                    <Route key={path} path={path} element={<CasePage component={component} title={title} initLightbox={init} />} />
-                                ))}
-                                <Route path="*" element={<NotFoundPage />} />
-                            </Route>
-                        </Routes>
-                    </Suspense>
-                </MagazineProvider>
-            </SiteDataProvider>
+            <Routes>
+                <Route
+                    path="admin/*"
+                    element={
+                        <Suspense fallback={<PageFallback />}>
+                            <AdminApp />
+                        </Suspense>
+                    }
+                />
+                <Route path="*" element={<PublicSite />} />
+            </Routes>
         </BrowserRouter>
     );
 }

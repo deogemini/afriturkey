@@ -32,7 +32,8 @@ export default function ResourcePage({ config }) {
         const initial = {};
         config.fields.forEach((f) => {
             if (f.type !== 'image' && f.type !== 'file') {
-                initial[f.name] = row ? row[f.name] : (config.defaults?.[f.name] ?? (f.type === 'checkbox' ? false : ''));
+                const raw = row ? row[f.name] : (config.defaults?.[f.name] ?? (f.type === 'checkbox' ? false : ''));
+                initial[f.name] = f.type === 'date' && raw ? String(raw).slice(0, 10) : raw;
             }
         });
         setValues(initial);
