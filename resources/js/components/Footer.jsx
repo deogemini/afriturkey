@@ -29,6 +29,8 @@ export default function Footer() {
                         <a href="/#team">Our Team</a>
                         <a href="/#cases">Clinical Cases</a>
                         <a href="/#publications">Publications</a>
+                        <a href="/#news-events">News &amp; Events</a>
+                        <a href="/#training-center">Training Center</a>
                         <a className="footer-privacy-link" href="/privacy-policy">
                             Privacy Policy ↗
                         </a>

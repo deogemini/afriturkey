@@ -8,6 +8,8 @@ const links = [
     ['/#team', 'Our Team'],
     ['/#cases', 'Clinical Cases'],
     ['/#publications', 'Publications'],
+    ['/#news-events', 'News & Events'],
+    ['/#training-center', 'Training Center'],
     ['/#contact', 'Contact'],
 ];
 

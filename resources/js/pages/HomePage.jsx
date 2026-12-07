@@ -5,6 +5,8 @@ import ServicesSection from '../components/home/ServicesSection';
 import TeamSection from '../components/home/TeamSection';
 import CasesSection from '../components/home/CasesSection';
 import PublicationsSection from '../components/home/PublicationsSection';
+import NewsEventsSection from '../components/home/NewsEventsSection';
+import TrainingCenterSection from '../components/home/TrainingCenterSection';
 import ContactSection from '../components/home/ContactSection';
 import HomeAbout from '../generated/HomeAbout';
 import HomeTechnology from '../generated/HomeTechnology';
@@ -24,13 +26,15 @@ export default function HomePage() {
             )}
             <HeroSection />
             <InfoStrip />
-            <VisitSection />
             <ServicesSection />
             <HomeAbout />
             <HomeTechnology />
             <TeamSection />
             <CasesSection />
             <PublicationsSection />
+            <NewsEventsSection />
+            <TrainingCenterSection />
+            <VisitSection />
             <ContactSection />
         </main>
     );

@@ -1,4 +1,5 @@
 import '../css/site.css';
+import '../css/home-features.css';
 import { lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';

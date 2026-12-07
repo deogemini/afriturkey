@@ -1,0 +1,561 @@
+/* News, events and professional training sections from the V53 concept. */
+.afri-updates {
+    background: #f5f8f7;
+    scroll-margin-top: 112px;
+}
+
+.afri-news-empty {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding: 36px 40px;
+    border: 1px solid #deebea;
+    border-radius: 18px;
+    background: linear-gradient(115deg, #fff, #f9fcfb);
+    box-shadow: 0 12px 36px rgb(16 57 68 / 5%);
+}
+
+.afri-news-mark {
+    display: grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    border-radius: 18px;
+    background: #e4f3f0;
+    color: #278681;
+    font-size: 28px;
+}
+
+.afri-news-kicker,
+.afri-training-label {
+    display: block;
+    color: #16838a;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.afri-news-empty h3 {
+    margin: 12px 0 10px;
+    color: #183c4c;
+    font-size: clamp(26px, 3vw, 35px);
+    line-height: 1.16;
+    letter-spacing: -.05em;
+}
+
+.afri-news-empty h3 em {
+    color: #277d7d;
+    font-style: normal;
+}
+
+.afri-news-empty p {
+    max-width: 690px;
+    margin: 0;
+    color: #647985;
+    font-size: 13px;
+}
+
+.afri-social-callout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-top: 19px;
+    padding: 24px 29px;
+    border-radius: 15px;
+    background: #11384b;
+    color: #fff;
+}
+
+.afri-social-callout > div > span {
+    color: #91d8d1;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: .16em;
+}
+
+.afri-social-callout h3 {
+    margin: 8px 0 5px;
+    font-size: 18px;
+    letter-spacing: -.03em;
+}
+
+.afri-social-callout p {
+    max-width: 590px;
+    margin: 0;
+    color: #c5d9dd;
+    font-size: 11px;
+}
+
+.afri-social-callout .btn {
+    flex: none;
+}
+
+.afri-training {
+    background: #fff;
+    scroll-margin-top: 112px;
+}
+
+.afri-training-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr);
+    gap: 36px;
+    align-items: center;
+    padding: 0 0 40px;
+    border-bottom: 1px solid #e3edeb;
+}
+
+.afri-training-copy h2 {
+    max-width: 760px;
+    margin: 15px 0 16px;
+    color: #153a4b;
+    font-size: clamp(39px, 5vw, 61px);
+    line-height: 1.04;
+    letter-spacing: -.065em;
+}
+
+.afri-training-copy > p {
+    max-width: 680px;
+    margin: 0;
+    color: #607681;
+    font-size: 14px;
+}
+
+.afri-audience-card {
+    padding: 23px 25px;
+    border: 1px solid #dcebea;
+    border-radius: 15px;
+    background: #f7fbfa;
+}
+
+.afri-audience-card > span {
+    display: block;
+    margin-bottom: 13px;
+    color: #50727a;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: .13em;
+}
+
+.afri-audience-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.afri-audience-list span {
+    padding: 8px 10px;
+    border: 1px solid #d9e8e5;
+    border-radius: 999px;
+    background: #fff;
+    color: #345c66;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.afri-learning-head,
+.afri-upcoming-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+    margin: 37px 0 20px;
+}
+
+.afri-learning-head h3,
+.afri-upcoming-head h3 {
+    margin: 9px 0 0;
+    color: #1a3e4d;
+    font-size: 24px;
+    letter-spacing: -.04em;
+}
+
+.afri-learning-head > p,
+.afri-upcoming-head > p {
+    max-width: 390px;
+    margin: 0;
+    color: #687d86;
+    font-size: 12px;
+}
+
+.afri-learning-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.afri-learning-card {
+    display: flex;
+    min-height: 83px;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 15px;
+    border: 1px solid #e0ecea;
+    border-radius: 12px;
+    background: #fbfdfc;
+}
+
+.afri-learning-number {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    place-items: center;
+    border-radius: 10px;
+    background: #e7f3f1;
+    color: #217b7d;
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.afri-learning-card small {
+    display: block;
+    margin-bottom: 5px;
+    color: #829397;
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: .1em;
+}
+
+.afri-learning-card h4 {
+    margin: 0;
+    color: #254858;
+    font-size: 12px;
+    line-height: 1.35;
+    letter-spacing: -.015em;
+}
+
+.afri-upcoming {
+    margin-top: 50px;
+    padding: 30px;
+    border-radius: 17px;
+    background: #f4f8f7;
+}
+
+.afri-upcoming-head {
+    margin: 0 0 20px;
+}
+
+.afri-course-empty {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 21px;
+    border: 1px solid #dce9e7;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.afri-course-empty > span {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8f4f1;
+    color: #248782;
+    font-size: 19px;
+}
+
+.afri-course-empty strong {
+    display: block;
+    color: #264b58;
+    font-size: 12px;
+}
+
+.afri-course-empty p {
+    margin: 4px 0 0;
+    color: #70818a;
+    font-size: 11px;
+}
+
+.afri-course-empty > a {
+    margin-left: auto;
+    color: #16838a;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.afri-training-application {
+    display: grid;
+    grid-template-columns: minmax(230px, .72fr) minmax(0, 1.28fr);
+    gap: 36px;
+    align-items: start;
+    padding-top: 56px;
+    scroll-margin-top: 115px;
+}
+
+.afri-application-copy {
+    padding: 17px 8px 0 0;
+}
+
+.afri-application-copy h3 {
+    margin: 13px 0 12px;
+    color: #163c4c;
+    font-size: 34px;
+    line-height: 1.08;
+    letter-spacing: -.055em;
+}
+
+.afri-application-copy > p {
+    color: #617780;
+    font-size: 13px;
+}
+
+.afri-application-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #eff7f5;
+    color: #32666a;
+}
+
+.afri-application-note > span {
+    font-size: 18px;
+}
+
+.afri-application-note p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.afri-training-form {
+    padding: 29px;
+}
+
+.afri-form-heading h4 {
+    margin: 0 0 5px;
+    color: #173b4b;
+    font-size: 19px;
+    letter-spacing: -.03em;
+}
+
+.afri-form-heading p {
+    margin: 0 0 22px;
+    color: #778990;
+    font-size: 11px;
+}
+
+.afri-training-form .field select {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #d9e3e3;
+    border-radius: 8px;
+    background: #fff;
+    color: #23434f;
+    font-size: 12px;
+}
+
+.afri-training-form .field label span {
+    color: #87969a;
+    font-weight: 400;
+}
+
+.afri-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+    color: #61757d;
+    font-size: 11px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.afri-consent input {
+    flex: none;
+    margin: 2px 0 0;
+    accent-color: #176e77;
+}
+
+.afri-consent a {
+    color: #16838a;
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.afri-submit-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.afri-submit-row .btn {
+    flex: none;
+}
+
+.afri-form-status {
+    color: #417076;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.afri-form-disclaimer {
+    margin: 14px 0 0;
+    color: #7a898d;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+@media (max-width: 1000px) {
+    .afri-learning-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .afri-training-hero {
+        grid-template-columns: 1fr .8fr;
+    }
+
+    .afri-training-application {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 840px) and (min-width: 761px) {
+    .navbar .container {
+        gap: 8px;
+    }
+
+    .navbar .logo {
+        width: 75px;
+        min-width: 75px;
+    }
+
+    .menu {
+        gap: 7px;
+    }
+
+    .menu > a {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 780px) {
+    .afri-updates,
+    .afri-training {
+        scroll-margin-top: 82px;
+    }
+
+    .afri-training-hero {
+        grid-template-columns: 1fr;
+        gap: 21px;
+    }
+
+    .afri-audience-card {
+        max-width: 620px;
+    }
+
+    .afri-learning-head,
+    .afri-upcoming-head {
+        display: block;
+    }
+
+    .afri-learning-head > p,
+    .afri-upcoming-head > p {
+        margin-top: 10px;
+    }
+
+    .afri-training-application {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-top: 38px;
+    }
+
+    .afri-application-copy {
+        padding: 0;
+    }
+
+    .afri-social-callout {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .afri-news-empty {
+        grid-template-columns: 1fr;
+        gap: 17px;
+        padding: 25px 22px;
+    }
+
+    .afri-news-mark {
+        width: 52px;
+        height: 52px;
+    }
+
+    .afri-social-callout {
+        padding: 22px;
+    }
+
+    .afri-learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .afri-learning-card {
+        gap: 9px;
+        padding: 12px 10px;
+    }
+
+    .afri-learning-number {
+        width: 30px;
+        height: 30px;
+    }
+
+    .afri-learning-card h4 {
+        font-size: 11px;
+    }
+
+    .afri-upcoming {
+        margin-top: 37px;
+        padding: 21px 16px;
+    }
+
+    .afri-course-empty {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .afri-course-empty > a {
+        margin-left: 55px;
+    }
+
+    .afri-training-form {
+        padding: 23px 19px;
+    }
+
+    .afri-submit-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .afri-submit-row .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .afri-learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .afri-learning-card {
+        min-height: 70px;
+    }
+
+    .afri-training-copy h2 {
+        font-size: 39px;
+    }
+}
