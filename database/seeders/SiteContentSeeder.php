@@ -157,20 +157,20 @@ class SiteContentSeeder extends Seeder
     private function seedTeam(): void
     {
         $team = [
-            ['Dr. Almeqdad Hassan', 'Managing Director & Endodontist', 'AH', 'leadership', 'Specialist Dentistry'],
-            ['Dr. Alaa Elsharif', 'Orthodontist', 'AE', 'leadership', 'Specialist Dentistry'],
-            ['Sadick Mndoholele', 'Director of Administration & HR', 'SM', 'leadership', 'Leadership & Administration'],
-            ['Alisha Ismail', 'Oral Hygienist', 'AI', 'clinical', null],
-            ['Grace Green', 'Head Nurse', 'GG', 'clinical', null],
-            ['Daines Elias', 'Dental Nurse', 'DE', 'clinical', null],
-            ['Zuhura Janja', 'Sterilization Officer', 'ZJ', 'clinical', null],
-            ['Hawa Mkali', 'Receptionist & Administrative Assistant', 'HM', 'operations', null],
-            ['Abdulhakim Mustafa', 'Procurement, Administration & Marketing Officer', 'AM', 'operations', null],
-            ['Mwita Jackson', 'Cleaning & Hygiene', 'MJ', 'operations', null],
+            ['Dr. Almeqdad Hassan', 'Managing Director & Endodontist', 'AH', 'leadership', 'Specialist Dentistry', '/images/site/team/dr-almeqdad-hassan.webp'],
+            ['Dr. Alaa Elsharif', 'Orthodontist', 'AE', 'leadership', 'Specialist Dentistry', '/images/site/team/dr-alaa-elsharif.webp'],
+            ['Sadick Mndoholele', 'Director of Administration & HR', 'SM', 'leadership', 'Leadership & Administration', '/images/site/team/sadick-mndoholele.webp'],
+            ['Alisha Ismail', 'Oral Hygienist', 'AI', 'clinical', null, '/images/site/team/alisha-ismail.webp'],
+            ['Grace Green', 'Head Nurse', 'GG', 'clinical', null, '/images/site/team/grace-green.webp'],
+            ['Daines Elias', 'Dental Nurse', 'DE', 'clinical', null, '/images/site/team/daines-elias.webp'],
+            ['Zuhura Janja', 'Sterilization Officer', 'ZJ', 'clinical', null, '/images/site/team/zuhura-janja.webp'],
+            ['Hawa Mkali', 'Receptionist & Administrative Assistant', 'HM', 'operations', null, '/images/site/team/hawa-mkali.webp'],
+            ['Abdulhakim Mustafa', 'Procurement, Administration & Marketing Officer', 'AM', 'operations', null, '/images/site/team/abdulhakim-mustafa.webp'],
+            ['Mwita Jackson', 'Cleaning & Hygiene', 'MJ', 'operations', null, '/images/site/team/mwita-jackson.webp'],
         ];
 
-        foreach ($team as $order => [$name, $role, $initials, $group, $category]) {
-            TeamMember::query()->updateOrCreate(['name' => $name], [
+        foreach ($team as $order => [$name, $role, $initials, $group, $category, $photo]) {
+            $teamMember = TeamMember::query()->updateOrCreate(['name' => $name], [
                 'role' => $role,
                 'initials' => $initials,
                 'team_group' => $group,
@@ -178,6 +178,10 @@ class SiteContentSeeder extends Seeder
                 'sort_order' => $order,
                 'is_active' => true,
             ]);
+
+            if (blank($teamMember->photo)) {
+                $teamMember->update(['photo' => $photo]);
+            }
         }
     }
 

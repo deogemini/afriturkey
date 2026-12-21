@@ -13,7 +13,7 @@ function LeadCard({ member }) {
             <div className="team-portrait team-portrait-v08">
                 <span aria-hidden="true" className="team-portrait-arc"></span>
                 {member.photo ? (
-                    <img className="team-photo" src={member.photo} alt={member.name} loading="lazy" />
+                    <img alt={member.name} className="team-photo-v31" decoding="async" loading="lazy" src={member.photo} />
                 ) : (
                     <div aria-hidden="true" className="avatar team-lead-initial">
                         {member.initials}
@@ -33,9 +33,11 @@ function LeadCard({ member }) {
 function MiniCard({ member }) {
     return (
         <article className="team-mini-card">
-            <div aria-hidden="true" className="team-mini-avatar">
-                {member.initials}
-            </div>
+            {member.photo ? (
+                <img alt={member.name} className="team-mini-photo-v31" decoding="async" loading="lazy" src={member.photo} />
+            ) : (
+                <div aria-hidden="true" className="team-mini-avatar">{member.initials}</div>
+            )}
             <div className="team-mini-content">
                 <h3>{member.name}</h3>
                 <p>{member.role}</p>
@@ -83,7 +85,6 @@ export default function TeamSection() {
                         </Fragment>
                     );
                 })}
-                <p className="team-disclaimer">Profile photographs can be added once approved by each team member. Initials are used in the meantime.</p>
             </div>
         </section>
     );

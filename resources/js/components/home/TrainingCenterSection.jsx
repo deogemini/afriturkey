@@ -74,77 +74,69 @@ export default function TrainingCenterSection() {
     };
 
     return (
-        <section className="section afri-training" id="training-center">
+        <section aria-labelledby="training-center-title" className="section afri-training" id="training-center">
             <div className="container">
-                <div className="afri-training-hero">
-                    <div className="afri-training-copy">
+                <div className="section-head">
+                    <div>
                         <span className="eyebrow">PROFESSIONAL EDUCATION · AFRITURKIYE</span>
-                        <h2>AfriTurkiye Training Center.</h2>
-                        <p>A dedicated space for practical dental education, professional development, workshops and future course announcements.</p>
+                        <h2 id="training-center-title">
+                            AfriTurkiye
+                            <br />
+                            <span className="afri-heading-accent">Training Center.</span>
+                        </h2>
                     </div>
-                    <div className="afri-audience-card">
-                        <span>FOR DENTAL PROFESSIONALS</span>
-                        <div className="afri-audience-list">
-                            {audiences.map((audience) => (
-                                <span key={audience}>{audience}</span>
-                            ))}
-                        </div>
-                    </div>
+                    <p>A dedicated space for practical dental education, professional development, workshops and future course announcements.</p>
+                </div>
+
+                <div aria-label="Training audiences" className="afri-training-intro">
+                    {audiences.map((audience) => (
+                        <span className="afri-audience" key={audience}>{audience}</span>
+                    ))}
                 </div>
 
                 <div className="afri-learning-head">
                     <div>
                         <span className="afri-training-label">AREAS OF LEARNING</span>
-                        <h3>Learn across specialties and clinical workflows.</h3>
+                        <h3>Areas of learning</h3>
                     </div>
                     <p>Our training interests span specialist dentistry, modern clinical workflows and team-based care. Specific courses will be announced separately.</p>
                 </div>
                 <div className="afri-learning-grid">
                     {learningAreas.map(([number, category, title]) => (
                         <article className="afri-learning-card" key={number}>
-                            <span className="afri-learning-number">{number}</span>
-                            <div>
-                                <small>{category}</small>
-                                <h4>{title}</h4>
-                            </div>
+                            <span className="afri-learning-number">{number} / {category}</span>
+                            <h4>{title}</h4>
                         </article>
                     ))}
                 </div>
 
                 <div className="afri-upcoming">
-                    <div className="afri-upcoming-head">
-                        <div>
-                            <span className="afri-training-label">UPCOMING TRAINING</span>
-                            <h3>Learn. Practise. Advance.</h3>
-                        </div>
+                    <div className="afri-program-copy">
+                        <span className="afri-training-label">UPCOMING TRAINING</span>
+                        <h3>
+                            Learn. Practise.
+                            <br />
+                            Advance.
+                        </h3>
                         <p>Workshop dates, eligibility, facilitators, registration details and course materials will be published once confirmed.</p>
+                        <a href={`mailto:${recipient}?subject=${encodeURIComponent('AfriTurkiye Training Center Enquiry')}`}>
+                            Ask about training <span aria-hidden="true">↗</span>
+                        </a>
                     </div>
-                    <div className="afri-course-empty" role="status">
-                        <span aria-hidden="true">✦</span>
-                        <div>
-                            <strong>No upcoming sessions announced yet.</strong>
-                            <p>Scheduled courses and workshops will appear here as they become available.</p>
-                        </div>
-                        <a href="#training-registration">Ask about training <span aria-hidden="true">↗</span></a>
+                    <div aria-live="polite" className="afri-course-empty" role="status">
+                        <strong>No upcoming sessions announced yet.</strong>
+                        <p>Scheduled courses and workshops will appear here as they become available.</p>
                     </div>
                 </div>
 
-                <div className="afri-training-application" id="training-registration">
-                    <div className="afri-application-copy">
-                        <span className="afri-training-label">TRAINING APPLICATIONS</span>
-                        <h3>Register your interest.</h3>
-                        <p>Interested in professional dental training? Complete the form below. When a course is announced, you can select it to make a course-specific enquiry.</p>
-                        <div className="afri-application-note">
-                            <span aria-hidden="true">✉</span>
-                            <p>Your email app will open with your details prepared. Review the message and press Send to contact the training team.</p>
-                        </div>
-                    </div>
-
-                    <form className="booking-form afri-training-form" onSubmit={prepareEmail}>
-                        <div className="afri-form-heading">
-                            <h4>Register your interest</h4>
-                            <p>Tell us how to reach you about future courses.</p>
-                        </div>
+                <div aria-labelledby="training-registration-title" className="afri-training-application" id="training-registration">
+                    <span className="eyebrow">TRAINING APPLICATIONS</span>
+                    <h3 id="training-registration-title">Register your interest</h3>
+                    <p className="afri-application-intro">
+                        Interested in professional dental training? Complete the form below. Once a course is announced, select it from the list to make a
+                        course-specific application enquiry.
+                    </p>
+                    <form className="afri-training-form" onSubmit={prepareEmail}>
                         <div className="fields">
                             <div className="field">
                                 <label htmlFor="training-name">Full name *</label>
