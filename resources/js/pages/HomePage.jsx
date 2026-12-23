@@ -25,7 +25,6 @@ export default function HomePage() {
                 </div>
             )}
             <HeroSection />
-            <InfoStrip />
             <ServicesSection />
             <HomeAbout />
             <HomeTechnology />
@@ -36,6 +35,7 @@ export default function HomePage() {
             <TrainingCenterSection />
             <VisitSection />
             <ContactSection />
+            <InfoStrip />
         </main>
     );
 }

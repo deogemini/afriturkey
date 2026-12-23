@@ -23,9 +23,11 @@ class SiteContentSeeder extends Seeder
         $this->seedSettings();
         $this->seedOpeningHours();
         $this->seedGallery();
+        $this->call(GallerySlideShowcaseSeeder::class);
         $this->seedServices();
         $this->seedTeam();
         $this->seedCases();
+        $this->call(ClinicalCaseShowcaseSeeder::class);
         $this->seedPublications();
     }
 

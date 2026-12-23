@@ -101,6 +101,33 @@ function BriefPhotoCard({ item }) {
     );
 }
 
+function PairedPhotoCard({ item }) {
+    return (
+        <article className="case-pair-card-v30">
+            <a aria-label={`Explore the complete ${item.title} journey`} className="case-pair-link-v30" href={item.url}>
+                <div className="case-pair-photos-v30">
+                    <figure className="case-pair-photo-v30">
+                        <img alt={item.image_alt} loading="lazy" src={item.image} />
+                        <span className="case-pair-tag-v30">BEFORE</span>
+                    </figure>
+                    <figure className="case-pair-photo-v30">
+                        <img alt={item.secondary_image_alt} loading="lazy" src={item.secondary_image} />
+                        <span className="case-pair-tag-v30">{item.secondary_image_label || 'AFTER'}</span>
+                    </figure>
+                </div>
+                <div className="case-pair-info-v30">
+                    <span className="case-pair-category-v30">{item.category}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                    <span className="case-pair-cta-v30">
+                        {item.cta_label} <span aria-hidden="true">↗</span>
+                    </span>
+                </div>
+            </a>
+        </article>
+    );
+}
+
 function AnteriorCard({ item }) {
     return (
         <article aria-label={item.title} className="ant-card-v16">
@@ -141,6 +168,7 @@ const layouts = {
     endodontic: EndodonticCard,
     illustration: IllustrationCard,
     'brief-photo': BriefPhotoCard,
+    'paired-photo': PairedPhotoCard,
     anterior: AnteriorCard,
     placeholder: PlaceholderCard,
 };

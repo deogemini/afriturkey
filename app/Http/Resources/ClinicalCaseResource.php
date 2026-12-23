@@ -2,11 +2,12 @@
 
 namespace App\Http\Resources;
 
+use App\Models\ClinicalCase;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\ClinicalCase
+ * @mixin ClinicalCase
  */
 class ClinicalCaseResource extends JsonResource
 {
@@ -25,6 +26,9 @@ class ClinicalCaseResource extends JsonResource
             'summary' => $this->summary,
             'image' => $this->image,
             'image_alt' => $this->image_alt,
+            'secondary_image' => $this->secondary_image,
+            'secondary_image_alt' => $this->secondary_image_alt,
+            'secondary_image_label' => $this->secondary_image_label,
             'layout' => $this->layout,
             'section' => $this->section,
             'url' => $this->url,

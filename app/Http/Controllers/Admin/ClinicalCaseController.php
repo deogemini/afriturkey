@@ -19,16 +19,18 @@ class ClinicalCaseController extends Controller
 
     public function store(SaveClinicalCaseRequest $request): JsonResponse
     {
-        $data = $request->safe()->except('image_file');
+        $data = $request->safe()->except(['image_file', 'secondary_image_file']);
         $data['image'] = $this->storeUpload($request->file('image_file'), 'cases');
+        $data['secondary_image'] = $this->storeUpload($request->file('secondary_image_file'), 'cases');
 
         return response()->json(['data' => ClinicalCase::query()->create($data)], 201);
     }
 
     public function update(SaveClinicalCaseRequest $request, ClinicalCase $clinicalCase): JsonResponse
     {
-        $data = $request->safe()->except('image_file');
+        $data = $request->safe()->except(['image_file', 'secondary_image_file']);
         $data['image'] = $this->storeUpload($request->file('image_file'), 'cases', $clinicalCase->image);
+        $data['secondary_image'] = $this->storeUpload($request->file('secondary_image_file'), 'cases', $clinicalCase->secondary_image);
         $clinicalCase->update($data);
 
         return response()->json(['data' => $clinicalCase->fresh()]);
@@ -37,6 +39,7 @@ class ClinicalCaseController extends Controller
     public function destroy(ClinicalCase $clinicalCase): JsonResponse
     {
         $this->deleteUpload($clinicalCase->image);
+        $this->deleteUpload($clinicalCase->secondary_image);
         $clinicalCase->delete();
 
         return response()->json(['data' => null]);

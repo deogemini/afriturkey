@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -13,7 +14,7 @@ class SaveClinicalCaseRequest extends FormRequest
     }
 
     /**
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -25,7 +26,10 @@ class SaveClinicalCaseRequest extends FormRequest
             'summary' => ['nullable', 'string', 'max:1000'],
             'image_file' => ['nullable', 'image', 'max:8192'],
             'image_alt' => ['nullable', 'string', 'max:255'],
-            'layout' => ['required', Rule::in(['bilateral', 'endodontic', 'illustration', 'brief-photo', 'anterior', 'placeholder'])],
+            'secondary_image_file' => ['nullable', 'image', 'max:8192'],
+            'secondary_image_alt' => ['nullable', 'string', 'max:255'],
+            'secondary_image_label' => ['nullable', 'string', 'max:40'],
+            'layout' => ['required', Rule::in(['bilateral', 'endodontic', 'illustration', 'brief-photo', 'paired-photo', 'anterior', 'placeholder'])],
             'section' => ['required', Rule::in(['featured', 'more'])],
             'url' => ['nullable', 'string', 'max:255'],
             'cta_label' => ['nullable', 'string', 'max:120'],
